@@ -1,0 +1,37 @@
+auth:
+  username: admin
+  allowed_hosts: []
+  tokens:
+    - name: 1hermesoriol
+      tier: read
+      hash: sha256:78ff417ba7cc42db7987428212d6ffc8bb268dea1ec929ef03fca0cb8fc390c9
+    - name: 1hermesarantxa
+      tier: read
+      hash: sha256:b4958650b89ddbadf7304218e7d74734564f559c64fc6cf2559bb91ab841f5b6
+  password_hash: scrypt$0f16ffa9215562f32e0aaad75b0588e7$706de58fae0e003e8c6d90c4f4cd164d5ab1b761a38c8b6fd438b13cc4f70e17f2fa3cb186b150d4caef8201717266b0a7c294bdd1774e218ded172707e785f0
+  allow_token_in_url: false
+services:
+  {
+    radarr:
+      {
+        url: http://radarr:7878,
+        timeout_ms: 10000,
+        permissions: { safe_write: false, destructive: false },
+        api_key: 19ce55708e5444d5ae9eee40366e1cbe
+      },
+    prowlarr:
+      {
+        url: http://prowlarr:9696,
+        timeout_ms: 10000,
+        permissions: { safe_write: false, destructive: false },
+        api_key: 036a4ebde3c54ad2b898e8381bbf2643
+      },
+    qbittorrent:
+      {
+        url: http://qbittorrent:8082,
+        timeout_ms: 10000,
+        permissions: { safe_write: false, destructive: false },
+        username: admin,
+        password: bolero
+      }
+  }

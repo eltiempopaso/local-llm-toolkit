@@ -1,0 +1,15 @@
+
+services:
+  arr-mcp:
+    image: ghcr.io/bardesss/arr-mcp:1.61
+    container_name: arr-mcp
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6060:6060"
+    volumes:
+      - ./config:/config
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Madrid
+
