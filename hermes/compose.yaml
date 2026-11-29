@@ -22,8 +22,11 @@ services:
     networks:
       - default
       - searxng
+      - whisper_net
 
 networks:
   searxng:
     external: true
     name: searxng_default
+  whisper_net:
+    external: true

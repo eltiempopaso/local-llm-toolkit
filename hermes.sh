@@ -39,7 +39,7 @@ case "${1:-help}" in
     backup)
         mkdir -p backups
         DATE=$(date +%Y-%m-%d_%H-%M-%S)
-        tar czf "backups/hermes-$DATE.tar.gz" \
+        sudo tar czf "backups/hermes-$DATE.tar.gz" \
             --exclude='./backups' .
         echo "Backup created: backups/hermes-$DATE.tar.gz"
         ;;

@@ -1,0 +1,16 @@
+services:
+  whisper:
+    image: fedirz/faster-whisper-server:latest-cpu
+    container_name: whisper
+    restart: unless-stopped
+    environment:
+      - WHISPER__MODEL=Systran/faster-whisper-small
+      - WHISPER__COMPUTE_TYPE=int8
+    volumes:
+      - ./data/whisper:/root/.cache/huggingface
+    networks:
+      - whisper_net
+
+networks:
+  whisper_net:
+    external: true
